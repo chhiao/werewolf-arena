@@ -1,0 +1,419 @@
+{
+  "seed": 7,
+  "roles": {
+    "P1": "villager",
+    "P2": "werewolf",
+    "P3": "villager",
+    "P4": "witch",
+    "P5": "werewolf",
+    "P6": "seer"
+  },
+  "winner": "狼人",
+  "days": 2,
+  "invalid_actions": 0,
+  "fallbacks": 0,
+  "events": [
+    {
+      "day": 1,
+      "phase": "night",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "第 1 夜，天黑請閉眼。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P2",
+      "target": null,
+      "text": "今晚刀 P6 吧",
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "先除掉有威脅的人"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P5",
+      "target": null,
+      "text": "今晚刀 P1 吧",
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "先除掉有威脅的人"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P2",
+      "target": "P1",
+      "text": null,
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "隨機選一個好人"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P5",
+      "target": "P4",
+      "text": null,
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "隨機選一個好人"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_kill",
+      "type": "kill_decided",
+      "actor": null,
+      "target": "P1",
+      "text": null,
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "seer_check",
+      "type": "check_result",
+      "actor": "P6",
+      "target": "P4",
+      "text": "好人",
+      "visible_to": [
+        "P6"
+      ],
+      "reason": "查還沒驗過的人"
+    },
+    {
+      "day": 1,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P4",
+      "target": null,
+      "text": "[私密] 今晚被狼人擊殺的是 P1",
+      "visible_to": [
+        "P4"
+      ],
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P4",
+      "target": null,
+      "text": "[私密] 你使用解藥救了 P1",
+      "visible_to": [
+        "P4"
+      ],
+      "reason": "第一晚先救人"
+    },
+    {
+      "day": 1,
+      "phase": "dawn",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "天亮了。昨晚是平安夜。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "從 P1 開始依序發言。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P1",
+      "target": null,
+      "text": "目前資訊不多，先聽大家怎麼說。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P2",
+      "target": null,
+      "text": "我是好人，我覺得 P1 有點可疑。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P3",
+      "target": null,
+      "text": "目前資訊不多，先聽大家怎麼說。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P4",
+      "target": null,
+      "text": "目前資訊不多，先聽大家怎麼說。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P5",
+      "target": null,
+      "text": "我是好人，我覺得 P6 有點可疑。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P6",
+      "target": null,
+      "text": "我是預言家，查驗 P4 是好人。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P1",
+      "target": "P3",
+      "text": null,
+      "visible_to": "all",
+      "reason": "依照目前資訊投票"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P2",
+      "target": "P6",
+      "text": null,
+      "visible_to": "all",
+      "reason": "依照目前資訊投票"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P3",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "依照目前資訊投票"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P4",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "依照目前資訊投票"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P5",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "依照目前資訊投票"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P6",
+      "target": "P5",
+      "text": null,
+      "visible_to": "all",
+      "reason": "依照目前資訊投票"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "計票：P1 3 票、P3 1 票、P6 1 票、P5 1 票。P1 被放逐。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "last_words",
+      "type": "last_words",
+      "actor": "P1",
+      "target": null,
+      "text": "目前資訊不多，先聽大家怎麼說。",
+      "visible_to": "all",
+      "reason": "依照目前資訊發言"
+    },
+    {
+      "day": 2,
+      "phase": "night",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "第 2 夜，天黑請閉眼。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P2",
+      "target": null,
+      "text": "今晚刀 P4 吧",
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "先除掉有威脅的人"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P5",
+      "target": null,
+      "text": "今晚刀 P6 吧",
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "先除掉有威脅的人"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P2",
+      "target": "P4",
+      "text": null,
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "隨機選一個好人"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P5",
+      "target": "P3",
+      "text": null,
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": "隨機選一個好人"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_kill",
+      "type": "kill_decided",
+      "actor": null,
+      "target": "P4",
+      "text": null,
+      "visible_to": [
+        "P2",
+        "P5"
+      ],
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "seer_check",
+      "type": "check_result",
+      "actor": "P6",
+      "target": "P5",
+      "text": "狼人",
+      "visible_to": [
+        "P6"
+      ],
+      "reason": "查還沒驗過的人"
+    },
+    {
+      "day": 2,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P4",
+      "target": null,
+      "text": "[私密] 今晚被狼人擊殺的是 P4",
+      "visible_to": [
+        "P4"
+      ],
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P4",
+      "target": null,
+      "text": "[私密] 你今晚沒有用藥",
+      "visible_to": [
+        "P4"
+      ],
+      "reason": "資訊不足，先留藥"
+    },
+    {
+      "day": 2,
+      "phase": "dawn",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "天亮了。昨晚死亡的是：P4。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "end",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "遊戲結束，狼人陣營獲勝！身分公開：P1=平民、P2=狼人、P3=平民、P4=女巫、P5=狼人、P6=預言家",
+      "visible_to": "all",
+      "reason": null
+    }
+  ]
+}

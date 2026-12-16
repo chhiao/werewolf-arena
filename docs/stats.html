@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Werewolf Arena｜實驗統計</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><span class="brand-en">Werewolf Arena</span><span class="brand-zh">AI 狼人殺競技場</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">對局回放</a>
+      <a href="stats.html" class="active">實驗統計</a>
+      <a href="play.html">真人對戰</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="eyebrow">Experiments</div>
+    <h1>Prompt 實驗統計</h1>
+    <p class="lead">同一套規則引擎，換不同的模型或角色設定（skills），比較勝率、對局長度和 AI 輸出出錯的頻率。每一組對應一次 <code>--label</code>。</p>
+
+    <div class="filters">
+      <label class="field">人數
+        <select id="fPlayers"><option value="all">全部</option><option value="6">6 人局</option><option value="9">9 人局</option></select>
+      </label>
+      <label class="field">玩家類型
+        <select id="fAgents"><option value="all">全部</option><option value="llm">LLM</option><option value="mock">Mock（規則式）</option></select>
+      </label>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card">
+      <h2>各組勝率</h2>
+      <p class="sub">每條代表一組實驗，100% 為該組全部對局</p>
+      <div class="legend">
+        <span style="--sw: var(--series-village)">好人勝</span>
+        <span style="--sw: var(--series-wolves)">狼人勝</span>
+        <span style="--sw: var(--series-neutral)">平手</span>
+      </div>
+      <div class="chart" id="chartWin"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>平均對局天數</h2>
+        <p class="sub">天數越多，代表雙方拉鋸越久</p>
+        <div class="chart" id="chartDays"></div>
+      </section>
+      <section class="card">
+        <h2>平均每局無效輸出次數</h2>
+        <p class="sub">AI 輸出格式錯誤或指令不合法，被 Game Master 退回重試的次數</p>
+        <div class="chart" id="chartInvalid"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>數據表</h2>
+      <div id="table"></div>
+      <details>
+        <summary>每一局的紀錄</summary>
+        <div id="gamesTable"></div>
+      </details>
+    </section>
+  </main>
+  <div class="tooltip" id="tip"></div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/stats.js"></script>
+</body>
+</html>

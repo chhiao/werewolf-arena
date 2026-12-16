@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Werewolf Arena｜AI 狼人殺對局回放</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="viewer-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><span class="brand-en">Werewolf Arena</span><span class="brand-zh">AI 狼人殺競技場</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">對局回放</a>
+      <a href="stats.html">實驗統計</a>
+      <a href="play.html">真人對戰</a>
+    </nav>
+    <div class="spacer"></div>
+    <label class="field">對局
+      <select id="gamePicker"><option>載入中…</option></select>
+    </label>
+    <label class="file-btn" title="打開 logs/ 裡的 game_*.json" id="fileBtn">開啟紀錄檔
+      <input type="file" id="fileInput" accept=".json,application/json">
+    </label>
+  </header>
+
+  <main class="viewer" id="viewer">
+    <section class="stage">
+      <div class="table-wrap" id="tableWrap">
+        <div class="sky" aria-hidden="true"></div>
+        <svg id="table" viewBox="0 0 640 600" role="img" aria-label="座位圖"></svg>
+        <div class="stage-center" id="center">
+          <div class="celestial" id="celestial"></div>
+          <div class="phase-title" id="phaseTitle"></div>
+          <div class="phase-sub" id="phaseSub"></div>
+          <div class="quote" id="quote"></div>
+        </div>
+        <div class="winner-banner" id="winner"></div>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="btnStart" title="回到開頭（Home）"></button>
+        <button class="icon-btn" id="btnPrev" title="上一步（←）"></button>
+        <button class="play-btn" id="btnPlay" title="播放 / 暫停（空白鍵）"></button>
+        <button class="icon-btn" id="btnNext" title="下一步（→）"></button>
+        <button class="icon-btn" id="btnEnd" title="跳到結尾（End）"></button>
+        <div class="scrub-wrap">
+          <input type="range" id="scrub" min="0" max="0" value="0" aria-label="進度">
+        </div>
+        <span class="counter" id="counter">0 / 0</span>
+        <select id="speed" aria-label="播放速度">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </div>
+      <div class="info" id="info"></div>
+    </section>
+
+    <section class="feed-wrap">
+      <div class="feed-head">
+        <h2>對局紀錄</h2>
+        <label class="field">視角
+          <select id="perspective"></select>
+        </label>
+      </div>
+      <div class="feed" id="feed"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/viewer.js"></script>
+</body>
+</html>

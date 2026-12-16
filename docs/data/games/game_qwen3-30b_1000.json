@@ -1,0 +1,515 @@
+{
+  "meta": {
+    "label": "qwen3-30b",
+    "agents": "llm",
+    "provider": "modal",
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skills": "skills",
+    "human": null,
+    "started_at": "2026-12-13 16:25:26",
+    "n_players": 6,
+    "personas": {},
+    "llm_usage": {
+      "calls": 31,
+      "tokens": 45233,
+      "seconds": 57.0
+    },
+    "seconds": 57.1
+  },
+  "aborted": null,
+  "seed": 1000,
+  "roles": {
+    "P1": "seer",
+    "P2": "villager",
+    "P3": "werewolf",
+    "P4": "villager",
+    "P5": "werewolf",
+    "P6": "witch"
+  },
+  "winner": "好人",
+  "days": 2,
+  "invalid_actions": 0,
+  "fallbacks": 0,
+  "events": [
+    {
+      "day": 1,
+      "phase": "night",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "第 1 夜，天黑請閉眼。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P3",
+      "target": null,
+      "text": "P5，今晚我們先盯著P1和P4，他們最可疑，先不動P2和P6，避免太明顯。",
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "P1和P4是第一天最可能跳身份的人，先觀察他們的白天表現，避免提前暴露。P2和P6較安全，先不動。"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P5",
+      "target": null,
+      "text": "P3，同意盯P1和P4，先不動P2和P6，保持低調",
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "跟隊友共識行動目標，避免過早暴露，先排除最可疑的兩人"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P3",
+      "target": "P1",
+      "text": null,
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "P1是最早被狼隊頻道討論的目標，且最可疑，先擊殺他能打亂好人節奏"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P5",
+      "target": "P1",
+      "text": null,
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "狼隊友P3已決定擊殺P1，符合策略，先清除可疑目標以降低被懷疑風險"
+    },
+    {
+      "day": 1,
+      "phase": "wolf_kill",
+      "type": "kill_decided",
+      "actor": null,
+      "target": "P1",
+      "text": null,
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "seer_check",
+      "type": "check_result",
+      "actor": "P1",
+      "target": "P2",
+      "text": "好人",
+      "visible_to": [
+        "P1"
+      ],
+      "reason": "P2是第一個發言順序靠前且尚未被查驗的人，優先查驗以掌握早期資訊"
+    },
+    {
+      "day": 1,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P6",
+      "target": null,
+      "text": "[私密] 今晚被狼人擊殺的是 P1",
+      "visible_to": [
+        "P6"
+      ],
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P6",
+      "target": null,
+      "text": "[私密] 你使用解藥救了 P1",
+      "visible_to": [
+        "P6"
+      ],
+      "reason": "第一晚通常救人以保住好人數量，P1被狼人擊殺，救下他可增加好人存活率，且不暴露身分"
+    },
+    {
+      "day": 1,
+      "phase": "dawn",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "天亮了。昨晚是平安夜。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "從 P4 開始依序發言。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P4",
+      "target": null,
+      "text": "平安夜，沒人死，先觀察大家發言風格，P1、P2、P3先看他們怎麼說。",
+      "visible_to": "all",
+      "reason": "第一夜平安夜，無人死亡，需觀察其他玩家發言邏輯與是否過度帶風向，避免被誤導，平民無能力，只能靠推理判斷。"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P5",
+      "target": null,
+      "text": "平安夜很正常，P4剛說先觀察，我同意，P1和P3看起來都挺安靜的，先看看他們接下來怎麼說。",
+      "visible_to": "all",
+      "reason": "今晚狼隊決定不動P1，但P4提到P1可疑，我需反向操作，把P1推給P4，避免被懷疑。P3是隊友，不能提，但要讓P1看起來可疑，引導討論方向。"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P6",
+      "target": null,
+      "text": "平安夜，我覺得P4和P5的發言很合理，先觀察，我會留意誰有矛盾或過度主動。",
+      "visible_to": "all",
+      "reason": "第一晚被狼刀的是P1，但我已用解藥救了他，所以P1是安全的。目前沒人死，P4和P5發言穩重，我暫不跳女巫，避免暴露。保持低調觀察。"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P1",
+      "target": null,
+      "text": "我是預言家，昨晚查驗 P2 是好人，目前沒有其他資訊，請大家配合，先觀察誰有異常。",
+      "visible_to": "all",
+      "reason": "第一天平安夜，我查驗 P2 是好人，需跳身分建立信任，並引導大家關注可疑人物，避免被狼人操控發言節奏。"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P2",
+      "target": null,
+      "text": "P1說自己是預言家，查了P2是好人，但我沒看到P2有可疑，先觀察，等更多資訊再判斷。",
+      "visible_to": "all",
+      "reason": "P1跳預言家查P2，但P2是平民，沒有明顯異常，需觀察P1是否會繼續帶風向或與後續資訊矛盾，暫不盲信。"
+    },
+    {
+      "day": 1,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P3",
+      "target": null,
+      "text": "P1跳預言家，查P2是好人，但P2沒可疑，我覺得P1在亂跳，先觀察",
+      "visible_to": "all",
+      "reason": "P1跳預言家但查的人沒問題，且P2沒異常，可能在亂跳，要質疑他來混淆視聽"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P1",
+      "target": "P3",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P3是唯一質疑我預言家身份且不配合觀察的人，與P2被查驗為好人後仍攻擊我矛盾，有狼人特徵，需先排除"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P2",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P1自稱預言家卻查驗P2（自己人），且P2無可疑跡象，此舉不合理，極可能是狼人假跳預言家混淆視聽，應先排除"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P3",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P1跳預言家但查驗的P2毫無可疑，明顯在亂說，必須先淘汰假預言家，避免被帶歪方向"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P4",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P1跳預言家卻查驗P2為好人，而P2無可疑，且P1投P3，與P3質疑P1的發言一致，顯示P1可能在亂跳或帶風向，有狼人嫌疑"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P5",
+      "target": "P1",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P1是假預言家，跳了但資訊矛盾，且P3和P4都投P1，我跟著投P1以強化對抗假預言家的共識，避免被懷疑是狼"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P6",
+      "target": "P3",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P3否認P1是預言家，但投票給P1，行為矛盾。P1雖跳預言家，但首夜平安，P1查P2是好人，與平安夜一致，較可信。P3反駁P1卻投P1，顯得不一致，可能是狼人試圖混淆，故投P3以排除可疑者"
+    },
+    {
+      "day": 1,
+      "phase": "vote",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "計票：P1 4 票、P3 2 票。P1 被放逐。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 1,
+      "phase": "last_words",
+      "type": "last_words",
+      "actor": "P1",
+      "target": null,
+      "text": "我是預言家，昨晚查驗P2是好人，P2沒問題，P1跳身份是假的，請大家注意，P3和P6有可疑，繼續追查。",
+      "visible_to": "all",
+      "reason": "P1跳預言家但查驗P2是好人，而P2發言合理，P3和P6投P1，可能狼人互保，需提醒好人P3和P6可疑"
+    },
+    {
+      "day": 2,
+      "phase": "night",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "第 2 夜，天黑請閉眼。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P3",
+      "target": null,
+      "text": "P5，P1被放逐了，他跳預言家但遺言說P2沒問題，我們要小心P2和P6，P6剛說留意矛盾，可能在假裝觀察，今晚先盯P6",
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "P1被放逐，遺言中強調P2是好人，但P2沒可疑，顯示P1可能是假預言家。P6發言看似合理，但可能在偽裝觀察，需防備。P6是潛在威脅，今晚應優先考慮擊殺P6。"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_chat",
+      "type": "wolf_chat",
+      "actor": "P5",
+      "target": null,
+      "text": "P3，同意盯P6，他白天表現太積極，可能在假裝觀察，今晚我們先不動P2，避免暴露。",
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "P6白天主動說要留意矛盾，行為過度積極，疑似女巫或預言家，需重點監控。P2雖被P1查驗為好人，但P1已出局，其身分仍需觀察，暫不動。"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P3",
+      "target": "P6",
+      "text": null,
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "P6白天表現太積極，說要留意矛盾，可能在假裝觀察，且P1遺言暗示P6可疑，今晚應優先擊殺以消除威脅"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_kill",
+      "type": "kill_vote",
+      "actor": "P5",
+      "target": "P6",
+      "text": null,
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": "P6白天表現過度積極，聲稱要留意矛盾，可能在假裝觀察，且狼隊頻道已決定盯P6，應先擊殺以消除威脅"
+    },
+    {
+      "day": 2,
+      "phase": "wolf_kill",
+      "type": "kill_decided",
+      "actor": null,
+      "target": "P6",
+      "text": null,
+      "visible_to": [
+        "P3",
+        "P5"
+      ],
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P6",
+      "target": null,
+      "text": "[私密] 今晚被狼人擊殺的是 P6",
+      "visible_to": [
+        "P6"
+      ],
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "witch",
+      "type": "private",
+      "actor": "P6",
+      "target": "P3",
+      "text": "[私密] 你對 P3 使用了毒藥",
+      "visible_to": [
+        "P6"
+      ],
+      "reason": "P1遺言指P3可疑，且P3在白天投票給P1，與P1跳預言家的說法一致，可能為狼人同夥。P3發言也質疑P1跳身份，但未提供證據，行為可疑。我決定用毒藥清除此風險，保留好人陣營戰力。"
+    },
+    {
+      "day": 2,
+      "phase": "dawn",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "天亮了。昨晚死亡的是：P3、P6。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "speak",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "從 P2 開始依序發言。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P2",
+      "target": null,
+      "text": "P1遺言說P2沒問題，但P3和P6可疑，現在P3和P6都死了，P6是被狼人殺的，P3是被投票放逐的，我懷疑P1是狼人假跳預言家，想引導我們投P3，P6是被狼人殺的，可能P1是狼人同夥，要小心。",
+      "visible_to": "all",
+      "reason": "P1跳預言家查P2是好人，但P1被放逐後遺言指P3和P6可疑，而P3是被投票放逐，P6是被狼殺死，若P1是真預言家，不該讓P6死，所以P1極可能是狼人假跳，試圖操控投票，現在P3和P6都出局，需警惕P1的遺言是否為誘導。"
+    },
+    {
+      "day": 2,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P4",
+      "target": null,
+      "text": "P1遺言說P3和P6可疑，但P3被放逐，P6被殺，兩人都死了。P2懷疑P1是狼人，我同意，P1跳預言家卻引導投P3，可能想除掉異己。現在P3和P6都出局，要小心誰在操控資訊。",
+      "visible_to": "all",
+      "reason": "P1在第一天跳預言家，查P2是好人，但P2沒可疑，反而引導大家投P3。P3被放逐，P6被殺，兩人皆死，P1遺言指P3和P6可疑，可能是為了掩蓋自己是狼人或與狼人串通，試圖混淆視聽。P2的懷疑合理，我需支持追查真相。"
+    },
+    {
+      "day": 2,
+      "phase": "speak",
+      "type": "speak",
+      "actor": "P5",
+      "target": null,
+      "text": "P2和P4的分析有點過度，P1跳預言家但遺言說P2沒問題，現在P3和P6都死了，P6是被殺的，P3是被投的，可能P1是真預言家，P6是狼人殺的，P3是被誤投。",
+      "visible_to": "all",
+      "reason": "要掩蓋狼隊行動，製造P1是真預言家的假象，讓P6被視為狼人目標，避免懷疑P3和P6的死因與我們有關，同時讓P2和P4的分析產生混淆。"
+    },
+    {
+      "day": 2,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P2",
+      "target": "P5",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P1遺言指P3和P6可疑，現兩人都已出局，P5卻說P3是被誤投、P6是被殺，完全否認P1的線索，意圖混淆視聽，且P5之前發言很安靜，現在突然替P1辯護，有偽裝嫌疑，極可能是狼人或與狼人同夥，應投P5。"
+    },
+    {
+      "day": 2,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P4",
+      "target": "P5",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P1遺言指P3和P6可疑，P3被投，P6被殺，兩人都出局，P5卻說P3是誤投，與遺言矛盾，可能在掩護狼人，懷疑P5是狼人或與狼人同夥"
+    },
+    {
+      "day": 2,
+      "phase": "vote",
+      "type": "vote",
+      "actor": "P5",
+      "target": "P2",
+      "text": null,
+      "visible_to": "all",
+      "reason": "P2的發言在質疑P1是狼人，但P1遺言明確說P2沒問題，P2卻反過來推測P1是狼，明顯矛盾，我認為P2在試圖混淆視聽，應當投他以製造混亂"
+    },
+    {
+      "day": 2,
+      "phase": "vote",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "計票：P5 2 票、P2 1 票。P5 被放逐。",
+      "visible_to": "all",
+      "reason": null
+    },
+    {
+      "day": 2,
+      "phase": "last_words",
+      "type": "last_words",
+      "actor": "P5",
+      "target": null,
+      "text": "我是P5，P1遺言說P2沒問題，P3和P6可疑，現在P3被投、P6被殺，P1的資訊沒錯，我沒跳身份，是好人，別誤會我。",
+      "visible_to": "all",
+      "reason": "我必須在遺言中強調P1的遺言與現狀相符，合理化自己被投的原因，避免被當成狼人，同時暗示P1可能是真預言家，轉移懷疑到P2或P4身上。"
+    },
+    {
+      "day": 2,
+      "phase": "end",
+      "type": "announce",
+      "actor": null,
+      "target": null,
+      "text": "遊戲結束，好人陣營獲勝！身分公開：P1=預言家、P2=平民、P3=狼人、P4=平民、P5=狼人、P6=女巫",
+      "visible_to": "all",
+      "reason": null
+    }
+  ]
+}

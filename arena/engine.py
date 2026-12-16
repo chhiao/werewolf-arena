@@ -2,6 +2,8 @@
 import random
 from collections import Counter
 
+from arena.agents import FatalAgentError
+
 ROLE_ZH = {"werewolf": "狼人", "seer": "預言家", "witch": "女巫", "hunter": "獵人", "villager": "平民"}
 PHASE_ZH = {
     "night": "夜晚", "wolf_chat": "夜晚", "wolf_kill": "夜晚", "seer_check": "夜晚", "witch": "夜晚",
@@ -68,9 +70,13 @@ class Player:
 
 class Game:
     def __init__(self, agent_factory, loader, n_players=6, seed=None, personas=None,
-                 god=False, verbose=True, max_days=10):
+                 god=False, verbose=True, max_days=10, meta=None):
         self.rng = random.Random(seed)
         self.seed = seed
+        self.n_players = n_players
+        self.personas = dict(personas or {})
+        self.meta = dict(meta or {})
+        self.aborted = None
         self.god, self.verbose, self.max_days = god, verbose, max_days
         roles = BOARDS[n_players][:]
         self.rng.shuffle(roles)
@@ -109,7 +115,8 @@ class Game:
             line = describe(ev).replace("[私密] 你", f"[私密] {actor} ")
             print(line if public else f"  (上帝視角) {line}")
             if self.god and reason:
-                print(f"      └ {actor} 的想法：{reason}")
+                label = "原始輸出" if type_ == "invalid" else "的想法"
+                print(f"      └ {actor} {label}：{reason}")
 
     # ---------- 呼叫 agent + 驗證 ----------
     def observation(self, pid, phase, actions, error=None):
@@ -146,7 +153,8 @@ class Game:
             "teammates": [w for w in self.players if self.is_wolf(w) and w != pid] if p.role == "werewolf" else [],
             "checks": dict(self.checks) if p.role == "seer" else {},
             "events": [{k: v for k, v in ev.items() if k != "reason"} for ev in events],
-            "actions": actions, "system": p.prompt, "text": "\n".join(lines),
+            "actions": actions, "system": p.prompt, "text": "\n".join(lines), "error": error,
+            "private": private,
         }
 
     def validate(self, out, actions):
@@ -180,9 +188,14 @@ class Game:
             obs = self.observation(pid, phase, actions, error)
             try:
                 return self.validate(self.players[pid].agent.act(obs), actions)
-            except Exception as e:  # 格式錯、指令不合法、API 出錯都算
+            except FatalAgentError:
+                raise  # 沒 key、模型名稱錯、額度用完：重試也沒用，直接中止
+            except Exception as e:  # 格式錯、指令不合法、API 暫時出錯都算
                 error = str(e)
                 self.stats["invalid"] += 1
+                raw = getattr(self.players[pid].agent, "last_raw", None)
+                self.record("invalid", actor=pid, text=f"{pid} 的輸出無效：{error}",
+                            visible_to=[], reason=(raw or "")[:300] or None)
         act = self.random_legal(actions)
         self.stats["fallback"] += 1
         self.record("system", actor=pid, text=f"{pid} 連續 3 次無效（{error}），系統改為 {act['action']} {act['target'] or ''}",
@@ -308,6 +321,15 @@ class Game:
         return self.winner is not None
 
     def run(self):
+        try:
+            return self._run()
+        except FatalAgentError as e:
+            self.aborted = str(e)
+            self.phase = "end"
+            self.record("announce", text=f"遊戲中止：{e}")
+            return None
+
+    def _run(self):
         if self.god and self.verbose:
             print("身分（上帝視角）：" + "、".join(f"{p.pid}={ROLE_ZH[p.role]}" for p in self.players.values()))
             print()
@@ -325,7 +347,14 @@ class Game:
         return self.winner
 
     def to_json(self):
+        usage = Counter()
+        for p in self.players.values():
+            for k, v in getattr(p.agent, "stats", {}).items():
+                usage[k] += v
         return {
+            "meta": {**self.meta, "n_players": self.n_players, "personas": self.personas,
+                     "llm_usage": {k: round(v, 1) for k, v in usage.items()}},
+            "aborted": self.aborted,
             "seed": self.seed,
             "roles": {pid: p.role for pid, p in self.players.items()},
             "winner": self.winner,

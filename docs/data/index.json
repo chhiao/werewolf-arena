@@ -1,0 +1,44 @@
+[
+ {
+  "file": "game_qwen3-30b_1000.json",
+  "label": "qwen3-30b",
+  "agents": "llm",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "skills": "skills",
+  "n_players": 6,
+  "seed": 1000,
+  "winner": "好人",
+  "days": 2,
+  "invalid": 0,
+  "fallbacks": 0,
+  "aborted": null,
+  "usage": {
+   "calls": 31,
+   "tokens": 45233,
+   "seconds": 57.0
+  },
+  "seconds": 57.1,
+  "started_at": "2026-12-13 16:25:26"
+ },
+ {
+  "file": "game_qwen3-30b-9p_1000.json",
+  "label": "qwen3-30b-9p",
+  "agents": "llm",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "skills": "skills",
+  "n_players": 9,
+  "seed": 1000,
+  "winner": "狼人",
+  "days": 2,
+  "invalid": 1,
+  "fallbacks": 0,
+  "aborted": null,
+  "usage": {
+   "calls": 50,
+   "tokens": 90533,
+   "seconds": 91.3
+  },
+  "seconds": 91.4,
+  "started_at": "2026-12-13 16:30:14"
+ }
+]

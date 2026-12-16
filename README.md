@@ -3,39 +3,15 @@
 規則由程式（Game Master）管，決策由 Agent 做；每個角色的行為和可用指令都寫在 `skills/` 的 Markdown 裡。
 每一局都會留下完整紀錄（包含每位 AI 沒說出口的「內心想法」），可以在網頁上逐步回放、切換視角，也能用統計頁比較不同 prompt 的效果。
 
-只需要 Python 3.10 以上，不用安裝任何套件。
-
 ## 快速開始
 
 ```bash
 python main.py --god                 # Mock agent 跑一局，顯示上帝視角
-python main.py --games 50            # 批次跑 50 局，統計勝率
-python main.py --human P3            # 你自己當 P3 和 AI 一起玩
-python main.py --players 9 --god     # 9 人局（含獵人）
-python -m unittest discover -s tests -v   # 跑自動化測試
+python main.py --human Pn            # 自己當 Pn 和 AI 一起玩
+python main.py --players 9 --god     # 9人局
+python -m unittest discover -s tests -v   # 自動化測試
 ```
-
 每局的完整紀錄存在 `logs/`。
-
-## 接上 Gemini
-
-1. 到 Google AI Studio 申請免費的 API key
-2. 在專案資料夾建一個 `.env`（已在 `.gitignore`，不會被推上 GitHub）：
-   ```
-   GEMINI_API_KEY=你的key
-   ```
-3. 跑一局看看：
-   ```bash
-   python main.py --agents llm --god                     # 預設模型 gemini-3.8-flash
-   python main.py --agents llm --model <其他模型> --god
-   ```
-
-免費方案有每分鐘和每天的呼叫上限：
-- 程式預設每分鐘最多呼叫 10 次（`--rpm` 可調）。遇到 429 會依伺服器指示等待後重試。
-- 每天的額度用完時，會直接中止這一局並說明原因，不會讓系統隨機代打把整局玩完。
-- 一局 6 人局大約需要 50～80 次呼叫。
-
-也支援 Anthropic、OpenAI：`--provider anthropic` 或 `--provider openai`，需要對應的 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`。
 
 ## 網頁：對局回放與實驗統計（`docs/`）
 
@@ -66,11 +42,8 @@ python play_server.py                   # AI 對手預設用 Modal 上的 Qwen3�
 - AI 的發言會一句一句出現，正在思考的 AI 座位會發光。
 - 真人和 AI 用同一套指令格式，同樣經過 Game Master 驗證。結束的對局存到 `logs/game_human_*.json`，匯出後可以在回放頁用上帝視角看 AI 怎麼想。
 - **線上試玩版**：https://chhiao--werewolf-play-serve.us-east.modal.run（首頁是對局回放，點導覽列的「真人對戰」開始玩）
-  - 用 `python -m modal deploy modal_play.py` 部署到 Modal（只用 CPU、只開放 Mock 對手，不會花到 GPU 額度）。
+  - 用 `python -m modal deploy modal_play.py` 部署到 Modal（只開放 Mock 對手）。
   - 每個瀏覽器各自一局，多人可以同時玩。
-  - GitHub Pages 只能放靜態網頁，所以 Pages 上的「真人對戰」頁會引導到這個網址。
-
-**公開連結**：推到 GitHub 後，到 repo 的 Settings → Pages，Source 選 `main` 分支的 `/docs`，就會得到 `https://<帳號>.github.io/werewolf-arena/`。
 
 ## Prompt 實驗（skills v1 vs v2）
 
@@ -130,12 +103,12 @@ Agent 每次輸出一個 JSON：`{"action": ..., "target": ..., "text": ..., "re
 - 預言家每次都報出所有查驗結果。
 - 好人不投給已經被證實是好人的玩家，並且會懷疑那些攻擊跳出來的預言家的人。
 
-| 200 局 | 修正前 | 修正後 |
+| 局 | 修正前 | 修正後 |
 |---|---|---|
 | 6 人局狼人勝率 | 70% | 56% |
 | 9 人局狼人勝率 | 95% | 71% |
 
-規則引擎本身沒有 bug。這是 Mock 策略太弱造成的，也提醒我們：勝率差異要用真的 LLM 對局來判斷。
+Mock 策略太弱造成的，也提醒我們：勝率差異要用真的 LLM 對局來判斷。
 
 ## 現況與限制
 
